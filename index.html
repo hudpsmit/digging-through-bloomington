@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digging Through Bloomington</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a free community exhibit, warm and local, presented at a public showcase
+   IDEA a record crate in a Bloomington shop: every section is a sleeve you flip to
+   PICTURE an illustrated crate of sleeves with one LP pulled out and spinning
+   COLOUR IU crimson fields, vinyl black, white paper, one sky-blue price-sticker accent
+   TYPE Archivo Black display + Archivo text
+   LAYOUT laptop: crimson hero, title left, crate right; phone: title, crate, nav */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141011);--ink:light-dark(#171314,#f3eded);--soft:light-dark(#5d5354,#bcb0b1);--line:light-dark(#e6dcdc,#3a2e30);--panel:light-dark(#f7f1f1,#1f1819);--red:light-dark(#9e1b20,#b8262c);--redd:light-dark(#7a1418,#8f1b20);--vinyl:#151213;--sky:#8fd3f2;--paper:#fffaf6}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--soft);max-width:60ch}
+.note{font-size:13.5px;color:var(--soft)}
+nav.top{position:sticky;top:0;z-index:20;background:var(--vinyl);color:#fff}
+nav.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav.top b{font-family:"Archivo Black";font-weight:400;font-size:17px;margin-right:auto}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:8px 11px;border-radius:999px;font-size:14.5px;font-weight:600;color:#e9dede}
+.links a:hover,.links a.on{background:var(--red);color:#fff}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.98}
+.hero .sub{font-size:clamp(20px,2.2vw,26px);font-weight:600;margin:14px 0 18px}
+.hero p{color:#fbe9e9;font-size:17.5px}
+.tag{display:inline-block;background:var(--sky);color:#0f2430;font-weight:700;font-size:14px;padding:5px 12px;border-radius:4px;transform:rotate(-2deg);margin-bottom:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+.btn.solid{background:#fff;color:var(--redd);border-color:#fff}
+.btn:focus-visible,.links a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.crate{position:relative;aspect-ratio:6/5;width:100%}
+.crate svg{position:absolute;inset:0;width:100%;height:100%}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}}
+.glance{background:var(--vinyl);color:#fff}
+.glance .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5em),1fr));gap:2px}
+.glance a{display:block;text-decoration:none;padding:16px 18px;border-left:3px solid var(--red)}
+.glance a:hover{background:#231c1d}
+.glance small{display:block;color:#c9bcbd;font-size:13.5px}
+.glance strong{font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.theme{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.theme svg{width:46px;height:46px;margin-bottom:6px}
+.q{font-size:clamp(20px,2.4vw,26px);font-weight:600;line-height:1.3;border-left:5px solid var(--red);padding-left:18px;margin:22px 0;max-width:40ch}
+.exhibit{background:var(--panel)}
+.story{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.5vw,30px);margin-top:22px}
+.sleeve{aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 10px 0 -4px rgba(0,0,0,.18)}
+.sleeve svg{width:100%;height:100%;display:block}
+.chip{display:inline-block;font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--red);color:#fff;margin-bottom:10px}
+.who{color:var(--soft);font-weight:500;margin-bottom:12px}
+.player{display:flex;align-items:center;gap:14px;background:var(--vinyl);color:#fff;border-radius:999px;padding:6px 18px 6px 6px;margin:14px 0 10px}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--sky);color:#0f2430;font-size:17px;cursor:pointer}
+.track{flex:1;height:6px;background:#3a3132;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--sky)}
+.time{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.tx li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--soft);transition:color .2s}
+.tx li.now{color:var(--ink)}
+.tx li span{font-variant-numeric:tabular-nums;font-size:14px;padding-top:2px}
+.tx li.now span{color:var(--red);font-weight:700}
+.storytext{color:var(--soft);font-size:16.5px;border-top:1px solid var(--line);padding-top:12px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.curator{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:center;background:var(--red);color:#fff;border-radius:14px;padding:clamp(18px,3vw,32px);margin-top:22px}
+.curator p{color:#fbe9e9}
+.wall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;margin-top:22px;align-items:start}
+form.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px}
+label{font-weight:600;font-size:15px;display:grid;gap:5px}
+input,textarea,select{font:16px Archivo,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.pin{background:var(--paper);color:#241c1d;border-radius:4px;padding:14px;box-shadow:0 3px 0 rgba(0,0,0,.12);font-size:15px;transform:rotate(var(--r,0deg))}
+.pin b{display:block;font-size:16px;margin-bottom:4px}
+.pin small{color:#6a5e5f}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.partner{border-top:4px solid var(--red);background:var(--panel);border-radius:0 0 10px 10px;padding:18px}
+.status{display:inline-block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:6px}
+.ethics{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px}
+.ethics li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);position:relative}
+.ethics li::before{content:"";position:absolute;left:0;top:15px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 3px,var(--vinyl) 3.5px 100%)}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:24px;border-top:6px solid var(--vinyl)}
+.step{padding:16px 14px 0 0;position:relative}
+.step::before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:var(--red);border:4px solid var(--bg)}
+.step strong{display:block;color:var(--red);font-size:15px;margin-bottom:4px;white-space:nowrap}
+.step p{font-size:15px}
+.budget{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px;align-items:start}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 5em;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.bar .fill{height:12px;border-radius:6px;background:var(--red);margin-top:6px}
+.bar .fill.kind{background:var(--soft)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar small{color:var(--soft)}
+.totals{background:var(--vinyl);color:#fff;border-radius:14px;padding:22px}
+.totals div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #3a3132}
+.totals div:last-of-type{border:0;font-size:22px;font-family:"Archivo Black"}
+.totals span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.engage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
+.engage div{background:var(--panel);border-radius:10px;padding:18px;border:1px solid var(--line)}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.flyer{background:var(--red);color:#fff;border-radius:6px;padding:28px;aspect-ratio:8.5/11;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 0 -6px rgba(0,0,0,.2);overflow:hidden;position:relative}
+.flyer h3{font-size:clamp(32px,4.4vw,50px);line-height:.95;position:relative}
+.flyer .rec{position:absolute;right:-26%;top:22%;width:78%;opacity:.95}
+.flyer .foot{margin-top:auto;display:flex;gap:14px;align-items:flex-end;position:relative;background:var(--red);padding-top:10px}
+.qr{width:84px;height:84px;background:#fff;padding:6px;border-radius:4px;flex:none}
+.post{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.post .img{aspect-ratio:1;background:var(--vinyl);color:#fff;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px}
+.post .img svg{position:absolute;inset:0;width:100%;height:100%}
+.post .img h3{position:relative;font-size:clamp(26px,3.2vw,36px)}
+.post .cap{padding:16px;font-size:15px}
+.post .cap p{white-space:pre-line}
+.small-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+.measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
+.measure{border-radius:12px;padding:20px;background:var(--panel);border:1px solid var(--line)}
+.measure .big{font-family:"Archivo Black";font-size:clamp(34px,4vw,48px);color:var(--red);line-height:1;margin:6px 0 8px}
+.outcomes{columns:2 300px;column-gap:40px;padding-left:20px;margin-top:14px}
+.outcomes li{margin-bottom:10px;break-inside:avoid}
+.thanks{display:none;background:var(--sky);color:#0f2430;border-radius:8px;padding:12px 14px;font-weight:600}
+.shop{background:var(--vinyl);color:#f3eded}
+.shop .lede,.shop .note{color:#c9bcbd}
+.shopgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:10px}
+.facts{list-style:none;padding:0;margin:18px 0}
+.facts li{padding:10px 0;border-bottom:1px solid #3a3132}
+.facts b{color:#fff}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shot{aspect-ratio:4/3;border:2px dashed #6b5d5f;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:repeating-linear-gradient(135deg,#1c1718 0 12px,#201a1b 12px 24px);position:relative}
+.shot.wide{grid-column:span 2;aspect-ratio:auto}
+.shot svg{position:absolute;top:14px;left:14px;width:30px;height:30px}
+.shot b{color:#fff;font-size:16px}
+.shot small{color:#c9bcbd;font-size:13.5px;line-height:1.4}
+@media(max-width:860px){.shopgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}.shot.wide{grid-column:auto;aspect-ratio:4/3}}
+footer{background:var(--vinyl);color:#e9dede}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+footer h3{color:#fff}
+@media(max-width:860px){.hero .wrap,.story,.curator,.wall,.budget,.promo{grid-template-columns:minmax(0,1fr)}.sleeve{max-width:280px}.themes{grid-template-columns:minmax(0,1fr)}.timeline{grid-template-columns:minmax(0,1fr);border-top:0;border-left:6px solid var(--vinyl);margin-left:8px}.step{padding:0 0 18px 22px}.step::before{top:2px;left:-14px}.flyer{max-width:420px}}
+@media(max-width:600px){nav.top b{width:100%}.player{border-radius:14px}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <b>Digging Through Bloomington</b>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#exhibit">Exhibit</a><a href="#shop">The shop</a><a href="#partners">Partners</a><a href="#plan">Plan &amp; budget</a><a href="#engage">Get involved</a><a href="#evaluation">Evaluation</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">Free digital exhibit · prototype</span>
+      <h1>Digging Through Bloomington</h1>
+      <div class="sub">Stories behind the records</div>
+      <p>Local collectors share why they collect vinyl and how digging, trading and listening turn records into shared memory. Their stories, photographs and favorite albums, gathered with Walkover Sounds &amp; Stones and its regulars.</p>
+      <div class="btns"><a class="btn solid" href="#exhibit">Read the stories</a><a class="btn" href="#engage">Share your record</a></div>
+    </div>
+    <div class="crate" aria-hidden="true"><svg id="crate" viewBox="0 0 600 500" preserveAspectRatio="xMidYMax meet"></svg></div>
+  </div>
+</header>
+
+<section class="glance" aria-label="Project at a glance">
+  <div class="wrap">
+    <a href="#about"><small>Project goal</small><strong>Center collectors' voices</strong></a>
+    <a href="#partners"><small>Partnership needs</small><strong>Shop, collectors, scholar</strong></a>
+    <a href="#plan"><small>Plan and activities</small><strong>8 weeks, 5 interviews</strong></a>
+    <a href="#budget"><small>Budget</small><strong>$1,600 total</strong></a>
+    <a href="#evaluation"><small>Evaluation</small><strong>100+ visitors, 80% learn</strong></a>
+    <a href="#outcomes"><small>Planned outcomes</small><strong>A free public archive</strong></a>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>Why people still dig for records</h2>
+    <p class="lede">Streaming put almost every song a tap away, yet Bloomington collectors still spend Saturday mornings flipping through crates. This exhibit asks them why.</p>
+    <p class="q">How do ordinary objects help people remember, build identity and form relationships?</p>
+    <div class="cols">
+      <div>
+        <h3>Purpose and goals</h3>
+        <p>Digging Through Bloomington is a free online exhibit about vinyl collecting as a living tradition. It records five short oral history interviews with local collectors and pairs them with photographs of their collections and the stories of the albums that matter most to them.</p>
+        <p>Its goals are to document collecting as folklore in the words of the people who practice it, to present those voices together for a public that rarely hears them, and to invite visitors to think about their own listening.</p>
+      </div>
+      <div>
+        <h3>The tradition</h3>
+        <p>Record collecting is learned person to person: how to dig a bin, read a sleeve, judge a pressing, haggle, trade and lend. It has rituals (the weekly shop visit, the first full listen, the record passed down from a parent) and gathering places, like Walkover Sounds &amp; Stones. The project treats these everyday practices and the objects themselves as material culture, not as a market.</p>
+      </div>
+      <div>
+        <h3>Who it serves</h3>
+        <p>Bloomington residents, Indiana University students, local collectors, music fans and visitors who know little about vinyl. The site is free, needs no account, works on a phone, and includes transcripts and image descriptions for every clip and photo.</p>
+        <h3 style="margin-top:18px">Why it matters</h3>
+        <p>Collectors carry real knowledge about memory and community, but their stories are rarely gathered in one place. Recording them now preserves a local tradition and gives the people who keep it alive a public voice.</p>
+      </div>
+    </div>
+    <div class="themes" id="themes"></div>
+  </div>
+</section>
+
+<section class="band exhibit" id="exhibit">
+  <div class="wrap">
+    <h2>The exhibit: three collectors, three ways in</h2>
+    <p class="lede">My own collection, a lifelong Hoosier and a collector who just moved here. Each gets a sleeve: photos of their records, the album that matters most, and their story in their own words.</p>
+    <p class="note">In the full project, each story would also include a short audio clip in the collector's own voice, with a transcript.</p>
+    <p class="note">Prototype: my profile uses my own collection and story. The Indiana native and newcomer profiles are sample interviews showing the format; the people and quotes are not real.</p>
+    <div id="stories"></div>
+
+    <h3 style="margin-top:44px">Your turn: what was your first record?</h3>
+    <p>Visitors compare their own listening habits with the collectors' and reflect on owning a record versus streaming one.</p>
+    <div class="wall">
+      <form class="card" id="share">
+        <label for="s-name">First name or initials<input id="s-name" maxlength="30" required placeholder="Jordan"></label>
+        <label for="s-rec">Your first record (or first album you loved)<input id="s-rec" maxlength="60" required placeholder="Rumours, Fleetwood Mac"></label>
+        <label for="s-how">How did it come to you?<select id="s-how"><option>Passed down from family</option><option>Found while digging</option><option>A gift</option><option>Traded for it</option><option>Only ever streamed it</option></select></label>
+        <button class="btn" style="background:var(--red);color:#fff;border-color:var(--red)">Pin it to the wall</button>
+        <p class="note" style="margin:0">Prototype: entries stay on this device. In the live exhibit, submissions are moderated before posting.</p>
+      </form>
+      <div class="pins" id="pins"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band shop" id="shop">
+  <div class="wrap">
+    <h2>The shop: Walkover Sounds &amp; Stones</h2>
+    <p class="lede">Every collector in this exhibit ends up in a record shop. In Bloomington, one of those places sits right on the square.</p>
+    <div class="shopgrid">
+      <div>
+        <ul class="facts">
+          <li><b>Where:</b> downtown Bloomington, on the courthouse square, a short walk from the Monroe County Public Library.</li>
+          <li><b>Roots:</b> it carries on TD's CDs &amp; LPs, a longtime Bloomington record store, in a new aboveground space.</li>
+          <li><b>More than a store:</b> it hosts live music, including the Sounds From the Black Hole series of experimental and DIY shows.</li>
+          <li><b>In this exhibit:</b> the home base for the "social life of the shop" theme, and the proposed partner for recruiting collectors and photographing on site.</li>
+        </ul>
+        <p class="note">Photos are taken with the owner's permission. People are only shown if they agree; otherwise shots focus on records, bins and the space.</p>
+      </div>
+      <div class="shots" id="shots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="partners">
+  <div class="wrap">
+    <h2>Partners and ethical practice</h2>
+    <p class="lede">The project only works if collectors trust it. Every partner below is proposed; none is confirmed yet.</p>
+    <div class="grid2" id="partnerlist"></div>
+    <h3 style="margin-top:36px">How collectors are treated</h3>
+    <ul class="ethics">
+      <li>Informed consent before any recording or photo, explained in plain language.</li>
+      <li>Collectors choose their real name, first name only or a pseudonym.</li>
+      <li>Anyone can decline a recording, a photo or a public quote, at any point.</li>
+      <li>Every quotation is checked with the speaker before it goes online.</li>
+      <li>Remote interviews are offered when an in-person site is not accessible.</li>
+      <li>Collectors keep a full copy of their own interview and photos.</li>
+      <li>The shop and collectors are credited by name (if they wish) and linked.</li>
+      <li>The exhibit is free and non-commercial: it never sells or prices records.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="plan" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Project plan and activities</h2>
+    <p class="lede">Eight weeks from (hypothetical) award to final report.</p>
+    <div class="timeline" id="timeline"></div>
+
+    <h2 id="budget" style="margin-top:56px">Budget and resources</h2>
+    <p class="lede">$800 requested from Indiana Humanities (mock application), matched by $800 of volunteer time.</p>
+    <div class="budget">
+      <div id="bars"></div>
+      <div class="totals">
+        <div><span>Grant funds requested</span><span>$800</span></div>
+        <div><span>Cash match</span><span>$0</span></div>
+        <div><span>In-kind match</span><span>$800</span></div>
+        <div><span>Total project cost</span><span>$1,600</span></div>
+        <p class="note" style="color:#c9bcbd;margin:14px 0 0">No travel, equipment or space rental: interviews stay local, recording uses an existing device and free tools, and the exhibit lives online. All rates are classroom estimates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="engage">
+  <div class="wrap">
+    <h2>Community engagement plan</h2>
+    <p class="lede">Promotion stresses two things: the exhibit is free, and it is made of local voices.</p>
+    <div class="engage">
+      <div><h3>Through the shop</h3><p>QR cards at the Walkover Sounds &amp; Stones counter, if the owner agrees, and an invitation for regulars to suggest collectors to interview.</p></div>
+      <div><h3>On campus</h3><p>Flyers and QR cards at approved IU locations, plus sharing through student music and folklore groups.</p></div>
+      <div><h3>Online</h3><p>Launch posts on my vinyl blog and social media; partners share if they wish. Each collector story gets its own post.</p></div>
+      <div><h3>Participation</h3><p>The "first record" wall and an open call for album stories keep the exhibit growing after launch.</p></div>
+    </div>
+
+    <h3 style="margin-top:44px">Promotional materials (samples)</h3>
+    <div class="promo">
+      <div class="flyer" id="flyer">
+        <svg class="rec spin" viewBox="0 0 200 200" aria-hidden="true"><use href="#lp"/></svg>
+        <span class="tag" style="align-self:flex-start;position:relative">Free · online · local</span>
+        <h3>Digging<br>Through<br>Bloomington</h3>
+        <p style="font-size:18px;font-weight:600;max-width:12em;position:relative">Stories behind the records</p>
+        <p style="max-width:15em;color:#fbe9e9;position:relative">Meet local collectors on first records, Saturday digs and the life of a record shop.</p>
+        <div class="foot"><svg class="qr" id="qr" viewBox="0 0 25 25" aria-label="Sample QR code"></svg><p style="margin:0;font-size:14px">Scan to explore<br>Made with Walkover Sounds &amp; Stones regulars</p></div>
+      </div>
+      <div>
+        <div class="post">
+          <div class="img"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="postart"></svg><h3>"Every record in here came to me through somebody."</h3></div>
+          <div class="cap"><p id="caption">Every collector has a first record and a story about how it found them. Digging Through Bloomington is a free online exhibit of local vinyl collectors talking about digging, trading and listening. New story every week. Link in bio.
+
+#Bloomington #VinylCommunity #RecordCollecting #IUBloomington #Folklore</p>
+            <button class="small-btn" id="copy" type="button">Copy caption</button></div>
+        </div>
+        <p class="note" style="margin-top:10px">Sample flyer (8.5 × 11, also cut into postcards and QR cards) and Instagram post. The quote is a sample line.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="evaluation" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Evaluation plan</h2>
+    <p class="lede">Success means collectors are heard accurately and the public actually learns something. Results report both counts and percentages so a small survey is not overstated.</p>
+    <div class="measures">
+      <div class="measure"><small>Process</small><div class="big">5</div><p>recorded interviews completed with informed permission, with selected material published.</p></div>
+      <div class="measure"><small>Participation</small><div class="big">Count</div><p>collectors who contribute an interview, photograph or album story.</p></div>
+      <div class="measure"><small>Reach</small><div class="big">100+</div><p>unique website visitors during the project period.</p></div>
+      <div class="measure"><small>Outcome</small><div class="big">80%</div><p>of survey respondents report learning something new about Bloomington vinyl culture.</p></div>
+    </div>
+
+    <div class="wall" style="margin-top:36px">
+      <div>
+        <h3 id="outcomes">Planned outcomes</h3>
+        <ul class="outcomes">
+          <li>A free, accessible exhibit of five collector oral histories, with transcripts and described photos.</li>
+          <li>Collectors keep copies of their interviews; their knowledge is preserved in their own words.</li>
+          <li>A stronger link between campus and a local shop community.</li>
+          <li>Visitor reflections on owning versus streaming music.</li>
+          <li>A short final report with visit counts, survey results and lessons learned.</li>
+        </ul>
+        <p class="note">Collectors will also be asked directly whether their story was represented fairly; that answer counts as much as the numbers.</p>
+      </div>
+      <form class="card" id="survey">
+        <h3 style="margin:0">Sample visitor survey</h3>
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px">
+          <legend style="font-weight:600;font-size:15px;margin-bottom:6px">Did you learn something new about Bloomington vinyl culture?</legend>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="radio" name="learn" id="l-yes" value="yes" style="width:auto" required> Yes</label>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="radio" name="learn" id="l-some" value="some" style="width:auto"> A little</label>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="radio" name="learn" id="l-no" value="no" style="width:auto"> No</label>
+        </fieldset>
+        <label for="v-theme">Which theme stood out to you?<select id="v-theme"><option>First records</option><option>Collecting rituals</option><option>Social life of the shop</option></select></label>
+        <label for="v-note">Anything else? (optional)<textarea id="v-note" maxlength="300"></textarea></label>
+        <button class="btn" style="background:var(--red);color:#fff;border-color:var(--red)">Submit</button>
+        <div class="thanks" id="thanks" role="status">Thanks! In the live exhibit, this response is added to the project's survey results.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><h3>Digging Through Bloomington</h3><p>A Community Scholar Project prototype by Hudson Smith for Public Folklore (FA26), Professor Kay, Indiana University.</p></div>
+    <div><h3>See it in person</h3><p>Community Scholar Showcase, Grand Hall, Cook Center for Public Arts and Humanities. Presentations to the public 5:00 to 6:30 pm.</p></div>
+    <div><h3>A note on status</h3><p>This is a prototype. Sponsorship, the shop partnership and the scholar role are proposed, not confirmed. Sample stories are clearly marked.</p></div>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="lp">
+      <circle cx="100" cy="100" r="98" fill="#151213"/>
+      <g id="grooves" fill="none" stroke="#2c2526" stroke-width=".8"></g>
+      <path d="M40 60 A70 70 0 0 1 100 30" stroke="#ffffff" stroke-opacity=".16" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="32" fill="#8fd3f2"/>
+      <circle cx="100" cy="100" r="32" fill="none" stroke="#9e1b20" stroke-width="6"/>
+      <text x="100" y="97" text-anchor="middle" font-family="Archivo Black" font-size="8" fill="#0f2430">DIGGING</text>
+      <text x="100" y="108" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="6.5" fill="#0f2430">BLOOMINGTON</text>
+      <circle cx="100" cy="100" r="3" fill="#151213"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let g='';for(let r=40;r<96;r+=3.2)g+=`<circle cx="100" cy="100" r="${r.toFixed(1)}"/>`;
+$('#grooves').innerHTML=g;
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const sleeveCols=[['#9e1b20','#f2d6d6'],['#1f5f7a','#8fd3f2'],['#e9b949','#151213'],['#3d3a6b','#f4a8b8'],['#2f6b4f','#f3ead0'],['#f05a3c','#fff4e6'],['#151213','#8fd3f2'],['#c9c1b8','#9e1b20']];
+{
+  let s='<defs><linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#8c5528"/></linearGradient></defs>';
+  s+='<ellipse cx="300" cy="478" rx="270" ry="14" fill="#000" opacity=".22"/>';
+  sleeveCols.forEach((c,i)=>{const x=70+i*58,tilt=-14+i*3+rnd()*4,h=210+rnd()*30;
+    s+=`<g transform="rotate(${tilt.toFixed(1)} ${x+70} 440)"><rect x="${x}" y="${440-h}" width="150" height="${h}" rx="3" fill="${c[0]}"/><rect x="${x}" y="${440-h}" width="150" height="${h}" rx="3" fill="#000" opacity=".08"/><circle cx="${x+75}" cy="${440-h+60}" r="${22+rnd()*16}" fill="${c[1]}" opacity=".9"/><rect x="${x+14}" y="${440-h+12}" width="${40+rnd()*50}" height="7" fill="${c[1]}" opacity=".8"/></g>`;});
+  s+='<g transform="translate(360 40) rotate(8)"><rect x="0" y="0" width="200" height="200" rx="4" fill="#fffaf6"/><rect x="0" y="0" width="200" height="200" rx="4" fill="#9e1b20" opacity=".1"/><text x="18" y="44" font-family="Archivo Black" font-size="26" fill="#151213">Side A</text><rect x="18" y="58" width="110" height="6" fill="#151213" opacity=".5"/><rect x="18" y="72" width="80" height="6" fill="#151213" opacity=".3"/></g>';
+  s+='<g class="spin"><use href="#lp" transform="translate(180 50) scale(1.2)"/></g>';
+  s+='<path d="M40 330 L560 330 L540 470 L60 470 Z" fill="url(#wood)"/><path d="M40 330 L560 330 L556 348 L44 348 Z" fill="#e0a466"/>';
+  s+='<rect x="250" y="380" width="100" height="30" rx="15" fill="#5e3517"/><rect x="420" y="390" width="70" height="34" rx="3" fill="#8fd3f2" transform="rotate(-6 455 407)"/><text x="455" y="413" text-anchor="middle" font-family="Archivo Black" font-size="16" fill="#0f2430" transform="rotate(-6 455 407)">$1</text>';
+  $('#crate').innerHTML=s;
+}
+
+const themes=[
+  ['First records','The album that started it, and the person it came from: a parent, a sibling, a friend.','#9e1b20'],
+  ['Collecting rituals','Saturday digs, dollar bins, a yearly album, the first full listen front to back.','#1f5f7a'],
+  ['Social life of the shop','How a record store becomes a gathering place, and for newcomers, a way to find home.','#151213']];
+$('#themes').innerHTML=themes.map(t=>`<div class="theme"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="22" fill="${t[2]}"/><circle cx="23" cy="23" r="8" fill="#8fd3f2"/><circle cx="23" cy="23" r="2" fill="#151213"/></svg><h3>${t[0]}</h3><p style="margin:0">${t[1]}</p></div>`).join('');
+
+const stories=[
+  {theme:'My collection',name:'Hudson Smith',who:'Project director · my own records, photographed on my shelves',rec:'The Pink Tape, Lil Uzi Vert (2023)',col:['#9e1b20','#f2d6d6'],quote:'My first record came with my mom\'s old record player from college. Every record since has come with a story too.',dur:44,photo:'Photos of my shelves and favorite sleeves go here, each with a written description.',tx:[[0,'My mom gave me her old record player from college.'],[8,'It came with my first vinyl: The Pink Tape by Lil Uzi Vert.'],[17,'Junior year of high school, I started a blog about records.'],[26,'My favorite post is about Ethel Cain\'s Preacher\'s Daughter and its Billboard 200 run.'],[35,'Every record on my shelf has a story behind it. That\'s what this exhibit is about.']]},
+  {theme:'Indiana native',name:'Ruth A.',who:'Lifelong Hoosier, collecting since the 1970s · sample interview',rec:'Scarecrow, John Mellencamp (1985)',col:['#1f5f7a','#8fd3f2'],quote:'He grew up an hour from here. When he sang about small towns, he was singing about ours.',dur:50,photo:'Photo of the collector with their records goes here, with a written description.',tx:[[0,'I was born in Bloomington and I never really left.'],[9,'Every Saturday my dad took me to the record store downtown.'],[19,'Scarecrow came out when I was in high school.'],[28,'Mellencamp is from Seymour. That album sounded like our county.'],[39,'I still play it every fall when the fields come in.']]},
+  {theme:'New to Indiana',name:'Priya N.',who:'Moved to Bloomington this year · sample interview',rec:'Aquemini, OutKast (1998)',col:['#f05a3c','#fff4e6'],quote:'I didn\'t know anyone here. The record shop was the first place that felt like home.',dur:46,photo:'Photo of the collector\'s crate or new shelf goes here, with a written description.',tx:[[0,'I moved here from Atlanta for school and knew nobody.'],[9,'I shipped two crates of records before I shipped my furniture.'],[18,'My first week, I walked into a record shop just to feel normal.'],[27,'The guy at the counter saw my Aquemini shirt and we talked for an hour.'],[37,'Now I go every week. Records were how I found my people here.']]}];
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+$('#stories').innerHTML=stories.map((s,i)=>{
+  let art=`<svg viewBox="0 0 300 300" role="img" aria-label="Illustrated sleeve for ${esc(s.rec)}"><rect width="300" height="300" fill="${s.col[0]}"/>`;
+  for(let k=0;k<6;k++)art+=`<circle cx="${(rnd()*300).toFixed(0)}" cy="${(rnd()*300).toFixed(0)}" r="${(20+rnd()*60).toFixed(0)}" fill="${s.col[1]}" opacity="${(.15+rnd()*.35).toFixed(2)}" style="mix-blend-mode:multiply"/>`;
+  art+=`<use href="#lp" transform="translate(150 70) scale(.9)"/><rect x="0" y="230" width="300" height="70" fill="${s.col[1]}"/><text x="18" y="268" font-family="Archivo Black" font-size="22" fill="${s.col[0]}">${esc(s.name)}</text></svg>`;
+  return `<article class="story"><div><div class="sleeve">${art}</div><p class="note" style="margin-top:12px">${esc(s.photo)}</p></div>
+  <div><span class="chip">${s.theme}</span><h3 style="font-size:28px">${esc(s.name)}: ${esc(s.rec)}</h3><div class="who">${esc(s.who)}</div>
+  <p style="font-size:18px">"${esc(s.quote)}"</p>
+  <h3 style="font-size:17px;margin-top:18px">The story</h3><p class="storytext">${s.tx.map(l=>esc(l[1])).join(' ')}</p></div></article>`;}).join('');
+
+const pinsStart=[['M.','Abbey Road, The Beatles','Passed down from family'],['J.','Rumours, Fleetwood Mac','Found while digging'],['S.','Currents, Tame Impala','A gift']];
+let pins=pinsStart.slice();try{const saved=JSON.parse(localStorage.getItem('dtb-pins')||'null');if(Array.isArray(saved))pins=saved;}catch(e){}
+const drawPins=()=>{$('#pins').innerHTML=pins.map((p,k)=>`<div class="pin" style="--r:${[-2,1.5,-1,2,0][k%5]}deg"><b>${esc(p[1])}</b><small>${esc(p[0])} · ${esc(p[2])}</small></div>`).join('');};
+drawPins();
+$('#share').addEventListener('submit',e=>{e.preventDefault();pins.unshift([$('#s-name').value.trim(),$('#s-rec').value.trim(),$('#s-how').value]);pins=pins.slice(0,9);try{localStorage.setItem('dtb-pins',JSON.stringify(pins));}catch(err){}drawPins();e.target.reset();});
+
+const shots=[['Storefront','The sign and windows from the square, ideally in daylight.',1],['The bins','Rows of crates from a low angle so they stretch back.',0],['Hands digging','Close-up of fingers flipping sleeves (no face needed).',0],['The counter','Where trades, recommendations and conversations happen.',0],['Staff picks or new arrivals','A wall or shelf that shows the shop\'s taste.',0],['Show night or flyers','The performance corner, or posters for upcoming shows.',1]];
+$('#shots').innerHTML=shots.map(x=>`<div class="shot"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="8" width="26" height="18" rx="3" fill="none" stroke="#8fd3f2" stroke-width="2"/><circle cx="15" cy="17" r="5" fill="none" stroke="#8fd3f2" stroke-width="2"/><rect x="10" y="4" width="10" height="5" rx="1" fill="#8fd3f2"/></svg><b>${x[0]}</b><small>${x[1]}</small></div>`).join('');
+const partners=[
+  ['Walkover Sounds & Stones','Proposed, not confirmed','Bloomington record shop and gathering place. Permission for on-site fieldwork, help recruiting regulars, a place for QR cards. In return: credit, a link and a story told on its regulars\' terms.'],
+  ['Local collectors','Recruiting after award','The heart of the project. Five collectors share interviews, photos and album stories, and review every excerpt before it is published.'],
+  ['Folklore or public humanities scholar','Proposed paid role, 4 hours','Reviews interview questions, advises on ethical oral history practice and helps interpret the exhibit\'s themes.'],
+  ['Indiana University','Hypothetical sponsor','Sponsoring organization for the mock grant. Campus channels help reach students.'],
+  ['Transcription and caption reviewers','Proposed paid support','Make transcripts and captions accurate so every clip is accessible.'],
+  ['Hudson Smith, project director','Volunteer, 40 hours','Arranges interviews, photographs collections, builds the exhibit and runs outreach, including through his vinyl blog.']];
+$('#partnerlist').innerHTML=partners.map(p=>`<div class="partner"><span class="status">${p[1]}</span><h3>${p[0]}</h3><p style="margin:0">${p[2]}</p></div>`).join('');
+
+const steps=[['Weeks 1 to 2','Confirm permissions and the scholar, recruit collectors, prepare consent forms and interview prompts.'],['Weeks 3 to 4','Record at least five interviews and take approved photographs.'],['Weeks 5 to 6','Transcribe, verify quotes with participants, find themes, build the exhibit with scholar input.'],['Week 7','Publish the free exhibit and launch outreach.'],['Week 8','Review visits and survey feedback, write a brief project report.']];
+$('#timeline').innerHTML=steps.map(s=>`<div class="step"><strong>${s[0]}</strong><p>${s[1]}</p></div>`).join('');
+
+const items=[['Project director (volunteer)','40 hrs × $20, in-kind',800,1],['Humanities scholar','4 hrs × $75',300,0],['Interview transcription','6 hrs × $25',150,0],['Accessibility caption review','5 hrs × $30',150,0],['Flyers and QR cards','Printing estimate',100,0],['Exhibit website and accessibility tools','Web publishing',100,0]];
+const max=Math.max(...items.map(x=>x[2]));
+$('#bars').innerHTML=items.map(x=>`<div class="bar"><div><strong>${x[0]}</strong> <small>${x[1]}</small><div class="fill${x[3]?' kind':''}" style="width:${x[2]/max*100}%"></div></div><b>$${x[2]}</b></div>`).join('')+'<p class="note" style="margin-top:10px">Red bars are grant funds; the grey bar is in-kind match.</p>';
+
+seed=42;let q='<rect width="25" height="25" fill="#fff"/>';
+for(let y=0;y<25;y++)for(let x=0;x<25;x++){const f=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!f&&rnd()>.52)q+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#151213"/>`;}
+[[0,0],[17,0],[0,17]].forEach(([x,y])=>{q+=`<rect x="${x}" y="${y}" width="8" height="8" fill="#151213"/><rect x="${x+1}" y="${y+1}" width="6" height="6" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="4" height="4" fill="#151213"/>`;});
+$('#qr').innerHTML=q;
+
+let pa='<rect width="400" height="400" fill="#151213"/>';
+for(let k=0;k<5;k++)pa+=`<rect x="${30+k*62}" y="${40+k*6}" width="150" height="190" rx="3" fill="${sleeveCols[k][0]}" transform="rotate(${-10+k*5} ${100+k*62} 230)"/>`;
+pa+='<rect x="0" y="200" width="400" height="200" fill="#151213" opacity=".85"/>';
+$('#postart').innerHTML=pa;
+
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#caption').textContent);e.target.textContent='Copied';}catch(err){e.target.textContent='Select the text to copy';}setTimeout(()=>e.target.textContent='Copy caption',1800);});
+
+$('#survey').addEventListener('submit',e=>{e.preventDefault();$('#thanks').style.display='block';});
+
+const links=[...document.querySelectorAll('#links a')];
+const io=new IntersectionObserver(en=>{en.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
+['about','exhibit','shop','partners','plan','engage','evaluation'].forEach(id=>io.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>
